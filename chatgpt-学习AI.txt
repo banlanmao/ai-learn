@@ -1,0 +1,44 @@
+我建议你先把目标拆开：
+
+1. **做类似 Claude Code 的工具**：这是可个人实践的方向。本质是“LLM + 工具调用 + 代码库上下文 + shell/文件编辑 + 权限控制 + 测试验证 + 记忆/规则”。Claude Code 官方也把它描述成能读代码库、改文件、跑命令、接入开发工具的 agentic coding tool；其核心是模型负责推理，工具负责行动。([code.claude.com](https://code.claude.com/docs/en/overview)) ([code.claude.com](https://code.claude.com/docs/en/how-claude-code-works))  
+2. **做类似 GPT-5.5 的基础模型**：个人几乎不现实。OpenAI 文档把 GPT-5.5 定位为复杂推理和编码的旗舰模型，有百万级上下文、推理控制、工具调用等能力。([developers.openai.com](https://developers.openai.com/api/docs/models)) ([developers.openai.com](https://developers.openai.com/api/docs/guides/latest-model)) 这个级别需要大规模数据、算力、训练系统、研究团队和安全评估。你可以学习其原理、微调小模型、做 agent 系统，但不要一开始以“自己训练 GPT-5.5”为目标。
+
+**学习路线**
+
+第一阶段，先能做 AI 应用，1-2 个月：  
+学 Python、PyTorch、向量数据库、embedding、RAG、OpenAI/Claude/Hugging Face API。你可以从 fast.ai 开始，它面向有编程经验的人，强调用真实模型解决问题。([course.fast.ai](https://course.fast.ai/index.html))
+
+第二阶段，补机器学习和深度学习基础，2-4 个月：  
+重点是线性代数、概率、梯度下降、神经网络、过拟合、训练/验证/测试、损失函数。理论路线可以看 Stanford CS229，它覆盖监督学习、无监督学习、学习理论、强化学习等核心内容。([see.stanford.edu](https://see.stanford.edu/Course/CS229))
+
+第三阶段，专攻 LLM，2-4 个月：  
+学 tokenizer、Transformer、attention、预训练、SFT、RLHF/RLAIF、LoRA、量化、推理加速、上下文管理。Hugging Face LLM Course 适合系统学 Transformers、Datasets、Tokenizers、Accelerate 和模型微调。([huggingface.co](https://huggingface.co/course))
+
+第四阶段，做 Claude Code 方向，3-6 个月：  
+你要重点做这些项目：
+
+- 一个 CLI coding agent：能读目录、搜索代码、生成 patch、调用 shell、运行测试。
+- 一个 RAG 代码库助手：支持 Java/Spring 项目问答、定位接口、解释调用链。
+- 一个工具调用 agent：支持 `read_file`、`write_file`、`run_tests`、`git_diff`，并加权限确认。
+- 一个 eval 系统：给 50-100 个真实 bug/需求，统计成功率、误改率、测试通过率。
+- 一个安全沙箱：限制命令、限制文件范围、记录每次操作。
+
+Hugging Face Agents Course 正好覆盖 agent 基础、工具、动作/观察、smolagents、LangGraph、LlamaIndex、评估等内容。([huggingface.co](https://huggingface.co/learn/agents-course/en))
+
+**最现实的目标**
+
+你不要先问“怎么造 GPT-5.5”，而是先做一个：
+
+> 面向 Java/Spring 项目的本地 Claude Code 简化版。
+
+最小版本功能：
+
+- 输入需求：`帮我给 OrderService 加 tenant_id 校验`
+- 自动扫描项目
+- 生成修改计划
+- 修改代码
+- 跑 `mvn test` 或 `mvn compile`
+- 失败后读取错误并修复
+- 最后输出 diff 和验证结果
+
+这条路最接近你真正能掌握并做出成果的方向。基础模型研究要学，但产品突破点通常在 **agent 编排、工具设计、上下文工程、评测、权限和工程体验**。
