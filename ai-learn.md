@@ -1,422 +1,520 @@
-# AI 学习路线（Java 后端 + AI Agent + IoT 复合型工程师）
+# AI 学习路线与自查手册
 
-> 最后更新：2026-06-07
-> 综合 ChatGPT、DeepSeek 多轮建议 + 2026 年最新工具/框架/模型信息，基于个人背景整理。
-
-## 个人背景与优势
-
-- Java / Spring Boot 后端开发（主力语言）
-- Elasticsearch、IoTDB 实战经验（设备数据存储与检索）
-- 智能家居 / 智能硬件 / 设备数据采集
-- 部署运维能力（Docker、Linux、CI/CD）
-- 前后端都能碰（Vue）
-- 已有项目 `qm002_elasticsearch`（温湿度、风机运行等设备数据）
-
-## 定位
-
-**不转纯算法。** 在现有 Java/IoT/运维能力上叠加 AI，做落地型复合工程师。业余时间钻研模型训练，理解底层原理。
-
-目标岗位：AI 应用开发、AI Agent 工程师、工业互联网 AI 解决方案工程师、智能硬件数据平台工程师。
+> 更新时间：2026-06-07  
+> 适用背景：Java / Spring Boot 后端，具备 Elasticsearch、IoTDB、智能家居 / IoT 设备数据、Docker 运维和 CI/CD 经验。  
+> 核心定位：不转纯算法，在现有 Java + IoT + 运维能力上叠加 AI，成为 AI 应用开发 / AI Agent / 工业互联网 AI 解决方案方向的复合型工程师。业余时间研究模型训练，用来理解底层原理和模型边界。
 
 ---
 
-## 第一阶段：AI 应用基本功（第 1-30 天）
+## 0. 使用方式
 
-### 核心技能
+这份文档不是收藏夹，而是学习执行手册。
 
-- 大模型 API 调用（Claude / DeepSeek V4 / 通义千问 / OpenAI）
-- Function Calling / Tool Use（MCP 协议）
-- Embedding + 向量检索
-- RAG（检索增强生成）完整流程
-- **Spring AI 2.0**（Java AI 开发首选框架，2026 年 6 月 GA）
-- **LangChain4j 1.15**（langchain4j-agentic 模块、MCP 支持）
-- Python 基础（能读写脚本、跑训练即可）
+建议你每周做三件事：
 
-### 学习资源（2026 最新）
+1. 按当前阶段完成本周任务。
+2. 用“自查清单”打勾，不会的补文档或补课。
+3. 把学到的东西落到 `qm002_elasticsearch` 或新的 IoT AI Agent 项目里。
 
-| 资源 | 说明 |
+学习优先级：
+
+```text
+项目交付 > 官方文档 > 精选课程 > 论文 / 理论 > 泛泛刷课
+```
+
+时间分配建议：
+
+| 阶段 | 看课 | 写代码 | 文档 / 复盘 |
+|------|------|--------|-------------|
+| Day 1-30 | 50% | 40% | 10% |
+| Day 31-60 | 25% | 65% | 10% |
+| Day 61-90 | 30% | 50% | 20% |
+| Day 91-180 | 20% | 60% | 20% |
+
+---
+
+## 1. 个人优势与目标
+
+### 你的已有优势
+
+- Java / Spring Boot 是主力技术栈，适合做企业级 AI 应用集成。
+- 熟悉 Elasticsearch，天然适合做 RAG、混合检索、日志诊断、设备数据检索。
+- 熟悉 IoTDB / 智能家居 / 设备数据，项目场景比普通知识库更有辨识度。
+- 有 Docker、Linux、CI/CD 经验，能把 AI 应用做成可部署系统。
+- 有 `qm002_elasticsearch` 项目，可以直接升级成 IoT AI Agent 作品。
+
+### 目标岗位
+
+- AI 应用开发工程师
+- AI Agent 工程师
+- Java AI 工程师
+- 工业互联网 AI 解决方案工程师
+- 智能硬件数据平台工程师
+
+### 不做什么
+
+- 前 90 天不转纯算法岗。
+- 前 90 天不从零训练大模型。
+- 不完整刷多套 Java 零基础就业班。
+- 不为追新框架频繁重构项目。
+
+---
+
+## 2. 180 天总路线
+
+| 时间 | 主线目标 | 交付物 |
+|------|----------|--------|
+| Day 1-30 | AI 应用基本功 | Spring AI + DeepSeek / Qwen + ES 的最小 RAG 问答系统 |
+| Day 31-60 | 强作品落地 | IoT 设备智能运维 AI Agent |
+| Day 61-90 | Agent 进阶 | 多 Tool / MCP Server / 多 Agent / 评测体系 |
+| Day 91-180 | 行业深化 | 工业互联网 AI 方案、开源框架、私有化部署或模型微调 |
+
+核心路线图：
+
+```text
+LLM API
+  -> Embedding
+  -> RAG
+  -> Tool Calling
+  -> IoT Agent
+  -> MCP Server
+  -> 多 Agent / 评测 / 可观测
+  -> 工业互联网 AI 方案
+```
+
+---
+
+## 3. 技术栈选型
+
+### 主技术栈
+
+| 模块 | 首选 | 说明 |
+|------|------|------|
+| 后端 | Java + Spring Boot | 复用你的主力能力 |
+| AI 框架 | Spring AI | Spring 项目优先，重点学 ChatClient、Tool Calling、Advisors、VectorStore、MCP |
+| Agent 辅助框架 | LangChain4j | 重点学 AI Services、Tools、RAG、agentic、MCP |
+| 模型 API | DeepSeek / Qwen 优先，OpenAI / Claude 对比 | 国内可用和成本优先，具体模型名以官方 API 当前列表为准 |
+| 向量检索 | Elasticsearch 起步 | 你已有 ES 经验，先用 `dense_vector` + kNN + BM25 混合检索 |
+| 前端 | Vue 3 + TypeScript | 用于演示设备面板、诊断聊天、报告输出 |
+| 部署 | Docker Compose | 先做到一键启动，再考虑 K8s |
+| 数据处理 | Python 辅助 | 只要求能写数据清洗、评测、微调脚本 |
+
+### 向量数据库策略
+
+| 选择 | 使用时机 |
+|------|----------|
+| Elasticsearch | 当前首选，适合你已有设备数据和日志检索场景 |
+| pgvector | 如果后续系统强依赖 PostgreSQL |
+| Qdrant | 如果需要更专注的生产级向量库和低延迟检索 |
+| Milvus | 如果进入亿级向量、大规模集群场景 |
+
+你的当前策略：先用 Elasticsearch 做出作品，不要一开始迁移到新向量库。
+
+### 2026 年需要跟进的官方资料
+
+- [Spring AI Reference](https://docs.spring.io/spring-ai/reference/)
+- [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/api/tools.html)
+- [Spring AI Advisors API](https://docs.spring.io/spring-ai/reference/api/advisors.html)
+- [LangChain4j Docs](https://docs.langchain4j.dev/)
+- [LangChain4j Agents](https://docs.langchain4j.dev/tutorials/agents/)
+- [Model Context Protocol Docs](https://modelcontextprotocol.io/docs/learn/server-concepts)
+- [Elasticsearch kNN Search](https://www.elastic.co/guide/en/elasticsearch/reference/master/knn-search.html/)
+- [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/)
+- [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/unit0/introduction)
+
+---
+
+## 4. 课程优先级
+
+### 总原则
+
+你不缺 Java 基础，缺的是 AI 应用闭环和 Agent 工程经验。所以课程不要完整全刷，按模块抽取。
+
+优先级判断：
+
+```text
+能直接支撑 IoT AI Agent 的内容：必学
+重复 Java / 前端 / 就业班基础内容：跳过
+只讲概念不落地：倍速看或暂缓
+能补 MCP、评测、可观测、部署：优先补
+```
+
+### Day 1-30：基础闭环
+
+目标：做出最小 RAG 问答系统。
+
+必学：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| 856. 黑马Java+AI V17 | 主课，只看 AI 应用、Spring AI、RAG、项目部分 |
+| 852. 2025AI大模型爆火agent | 只看 Agent、RAG、Tool Calling、提示词工程 |
+| Spring AI 官方文档 | 跟着写 ChatClient、Tool Calling、VectorStore |
+| LangChain4j 官方文档 | 看 Get Started、AI Services、Tools |
+
+辅助：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| 黑马 DeepSeek+Cursor+Devbox | 1-2 天快速过，用来提升开发效率 |
+| Python 基础 | 每周 2-3 小时，能写脚本即可 |
+| 0568. AI版Java全栈开发V15 | 只查漏，不完整刷 |
+
+Day 30 验收：
+
+- 能用 Spring AI 调用 DeepSeek / Qwen。
+- 能把设备文档切片、生成 embedding、写入 ES。
+- 能用 ES 做 kNN + BM25 混合检索。
+- 能完成一个 `/chat` 接口，让用户基于文档问答。
+- 能定义至少 1 个 Tool，让模型查询 ES 中的设备数据。
+
+### Day 31-60：项目交付
+
+目标：完成 IoT 设备智能运维 AI Agent。
+
+必学：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| AI Agent全栈开发工程师 | 主课，重点看多 Tool、Agent 架构、前后端联调、部署 |
+| Spring AI / LangChain4j 文档 | 遇到 API 细节直接查官方 |
+
+辅助：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| 720. Java+AI新版V16 | 只看与你项目相关的新内容 |
+| 850. 路飞AI大模型就业班 | 选看 RAG、向量库、Python 工具链、评估 |
+
+Day 60 验收：
+
+- 有可运行的 IoT AI Agent 后端。
+- 至少有 4 个 Tool：查设备数据、查设备文档、趋势分析、生成诊断报告。
+- 有一个简单 Web 页面：聊天、设备状态、诊断报告。
+- 有 Docker Compose 一键启动。
+- 有 README、架构图、演示截图或视频。
+
+### Day 61-90：Agent 进阶
+
+目标：把项目从“能用”升级到“像工程作品”。
+
+必学：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| 全"薪"AI大模型全栈工程师【2.0】 | 看 2026 新内容：Agent、多模态、部署、评测 |
+| 877. 极客时间AI2 | 补系统性认知和工程判断 |
+| MCP 官方规范 | 必须实操一个 MCP Server |
+| Hugging Face MCP Course | 理解 Tools、Resources、Prompts、Sampling、Elicitation |
+
+辅助：
+
+| 课程 / 资料 | 学法 |
+|-------------|------|
+| 843. AI运维云计算 AI全程赋能 | 只看 AIOps、日志诊断、云上部署、监控 |
+
+Day 90 验收：
+
+- 写出一个 MCP Server，暴露 `query_iotdb`、`query_elasticsearch`、`check_device_status` 等工具。
+- Agent 支持多 Tool 调用链路日志。
+- 建立 30-50 条设备故障测试集。
+- 统计 RAG 命中率、工具调用成功率、答案准确率、幻觉率。
+- 至少写 1 篇技术文章复盘架构和踩坑。
+
+### Day 91-180：行业深化
+
+按方向选择，不要全都做。
+
+方向 A：工业互联网 AI 解决方案
+
+- 学 Kafka / Flink / MQTT / OPC UA / Modbus。
+- 做设备预测性维护、能源管理、楼宇自控诊断。
+- 把项目包装成 SaaS 原型或私有化交付方案。
+
+方向 B：AI Agent 框架深化
+
+- 研究 ReAct、MRKL、Toolformer、RAG 论文。
+- 做一个轻量级 `java-ai-agent-framework`。
+- 支持多模型、工具注册、MCP 接入、评测、日志追踪。
+
+方向 C：模型微调和私有化部署
+
+- 学 Hugging Face Transformers、TRL、Unsloth、vLLM、llama.cpp。
+- 用 IoT 故障问答数据做 LoRA / QLoRA。
+- 对比微调模型、RAG、API 调用的效果和成本。
+
+---
+
+## 5. IoT AI Agent 项目设计
+
+### 项目名称
+
+`iot-ai-ops-agent`
+
+### 一句话介绍
+
+基于 Spring AI、Elasticsearch 和 IoT 设备数据的智能运维 Agent，支持设备故障诊断、文档检索、实时数据查询、趋势分析和诊断报告生成。
+
+### 核心功能
+
+| 功能 | 说明 |
 |------|------|
-| [Spring AI 2.0 文档](https://docs.spring.io/spring-ai/reference/) | ChatClient、Advisors、Tool Calling、Memory、VectorStore |
-| [Spring AI Effective Agents](https://docs.spring.io/spring-ai/reference/2.0/api/effective-agents.html) | 官方 Agent 模式指南 |
-| [LangChain4j 文档](https://docs.langchain4j.dev/get-started/) | v1.15，支持 20+ LLM、30+ 向量库 |
-| [LangChain4j Agents 教程](https://docs.langchain4j.dev/tutorials/agents/) | langchain4j-agentic 模块 |
-| [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/unit0/introduction) | 与 Anthropic 合作，理解 MCP 协议 |
-| [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/) | Agent 架构、工具、评估 |
-| [DeepSeek V4 API 文档](https://api-docs.deepseek.com/) | MIT 开源、1M 上下文、便宜 |
-| [Claude Tool Use 文档](https://docs.anthropic.com/en/docs/tool-use) | 理解 Tool Use 设计模式 |
+| 文档问答 | 设备手册、接口文档、故障排查指南 RAG |
+| 设备数据查询 | 查询 ES / IoTDB 中的实时或历史数据 |
+| 故障诊断 | 根据文档、日志、指标综合判断原因 |
+| 趋势分析 | 对温湿度、风机转速、告警频率做趋势判断 |
+| 诊断报告 | 输出原因、证据、排查步骤、风险等级 |
+| 多轮对话 | 追踪同一个设备或同一次故障上下文 |
 
-### 关键框架对比（2026 年 Java 生态）
+### Tool 设计
 
-| 框架 | 版本 | 特点 | 适用场景 |
-|------|------|------|----------|
-| **Spring AI** | 2.0 RC1 | ChatClient 流式 API、Advisors 拦截器、Agent Skills、动态工具发现、MCP 原生支持 | Spring 生态项目首选 |
-| **LangChain4j** | 1.15 | langchain4j-agentic 模块、统一 API 覆盖 20+ 模型、MCP 客户端、Apache Camel 集成 | 需要最大灵活性或 Quarkus 项目 |
-| **Semantic Kernel Java** | RC1 | 微软出品、Agent 推理与规划、多 Agent 编排 | Azure 生态或多 Agent 场景 |
+| Tool | 输入 | 输出 |
+|------|------|------|
+| `query_device_data` | `deviceId`, `metric`, `timeRange` | 设备指标数据 |
+| `query_device_docs` | `query`, `deviceType` | 相关文档片段 |
+| `query_device_logs` | `deviceId`, `timeRange`, `level` | 日志列表 |
+| `analyze_trend` | `metricSeries` | 趋势结论和异常点 |
+| `generate_diagnosis_report` | `context`, `evidence` | Markdown 诊断报告 |
+| `create_alert` | `deviceId`, `level`, `summary` | 告警记录 |
 
-### 可用大模型 API（2026 年 6 月）
+### RAG 流程
 
-| 模型 | 上下文 | 特点 | 价格参考 |
-|------|--------|------|----------|
-| **DeepSeek V4-Flash** | 1M tokens | MIT 开源、OpenAI 兼容接口、性价比最高 | 极便宜 |
-| **DeepSeek V4-Pro** | 1M tokens | SWE-Bench 80.6%、MIT 开源 | 中等 |
-| **Claude Opus 4.8** | 200K | 最强推理、Agent 能力优秀 | 较贵 |
-| **Claude Sonnet 4.6** | 200K | 性价比好、速度快 | 中等 |
-| **通义千问 Qwen3** | 128K | 国内可用、API 免翻墙 | 便宜 |
-
-### 向量数据库选型
-
-| 数据库 | 推荐场景 | Java 支持 |
-|--------|----------|-----------|
-| **pgvector** | 已有 PostgreSQL、< 500 万向量 | Spring AI / LangChain4j 原生集成 |
-| **Qdrant** | 生产级 RAG、低延迟 | gRPC 客户端、Spring AI 集成 |
-| **Milvus** | 大规模（亿级向量）、GPU 加速 | Java SDK、Spring AI 集成 |
-| **ES 向量检索** | 已有 ES 集群，想复用 | 你已经会了，零学习成本 |
-
-**你的最佳起步**：直接用 ES 的向量检索能力（dense_vector + kNN），零额外依赖。后期需要更强性能再迁移 Qdrant。
-
-### 理论补充（每周 2-3 小时，可选）
-
-- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — 图解 Attention
-- [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/unit0/introduction) — 理解工具协议
-
-### 验收标准
-
-- 能用 Spring AI 2.0 + DeepSeek V4 实现一个 ChatClient 问答接口
-- 能把设备文档切片、embedding、存入 ES 向量字段、kNN 检索出来
-- 能定义一个 Tool（查 ES 设备数据），让 LLM 自动决定何时调用
-
----
-
-## 第二阶段：做一个强作品（第 31-60 天）
-
-### 项目：IoT 设备智能运维 AI Agent
-
-基于已有项目 `qm002_elasticsearch` 升级，打造一个完整的 AI Agent 系统。
-
-#### 项目目标
-
-| 目标 | 详细说明 |
-|------|--------|
-| **功能完整性** | 设备故障诊断、性能优化建议、实时数据分析、自动告警 |
-| **技术栈落地** | Spring AI 2.0 + LangChain4j 全链路集成、MCP 工具协议、ES 向量检索 |
-| **可展示性** | 完整的 GitHub repo、Docker 一键部署、交互式 Web 界面 |
-| **性能基准** | P99 响应 < 500ms、支持 1000+ 并发请求、Agent 推理准确率 > 90% |
-
-#### 核心模块设计
-
-**1. 设备数据 RAG 引擎**
-```
-设备文档（运行手册、API文档、故障排查指南）
-    ↓
-Embedding 切片存储（ES 向量字段）
-    ↓
-语义检索（kNN + BM25 混合）
-    ↓
-上下文注入 LLM
+```text
+用户问题
+  -> 意图识别
+  -> 检索设备文档
+  -> 查询设备数据 / 日志
+  -> 组合上下文
+  -> LLM 生成诊断
+  -> 输出证据、结论、排查步骤
 ```
 
-**2. Agent 推理层**
-- Tool 定义：
-  - `query_device_data` — 查询实时设备数据（ES）
-  - `query_device_docs` — 检索设备文档（向量检索）
-  - `analyze_trend` — 数据趋势分析（时间序列模式）
-  - `generate_report` — 生成诊断报告
-  - `trigger_alert` — 触发告警（调用告警系统）
+### 文档切片建议
 
-- 推理策略：ReAct 或 Plan-and-Execute（从 Spring AI Effective Agents 学到的）
+| 文档类型 | chunk 建议 |
+|----------|------------|
+| 设备手册 | 500-800 中文字，保留章节标题 |
+| API 文档 | 按接口切片，保留请求参数和响应示例 |
+| 故障手册 | 按故障类型切片，保留现象、原因、处理步骤 |
+| 日志样例 | 按错误码 / 告警码聚合 |
 
-**3. 对话管理**
-- Memory：ConversationBufferMemory（Spring AI 内置）或自定义上下文
-- 多轮对话：追踪诊断目标、缓存查询结果
+### MVP 边界
 
-**4. Web 界面**
-- Vue 3 + TypeScript（扩展你的前端能力）
-- 实时图表（ECharts）、设备拓扑图、日志输出
+第一版只要求：
 
-#### 技术实现路线
+- 3-5 个设备类型。
+- 20-50 篇设备文档或模拟文档。
+- 3-5 个核心 Tool。
+- 10 个典型故障问题。
+- 单用户演示稳定。
 
-**第 1 周（Day 31-37）：数据准备 + RAG 引擎**
-- 把 `qm002_elasticsearch` 中的设备运行手册、API 文档、故障排查指南上传
-- 用 Spring AI 2.0 + DeepSeek V4 对文档做切片、embedding
-- 存入 ES 向量字段，验证 kNN 检索效果
-- 实现 `query_device_docs` Tool（Spring AI @Tool 注解）
-
-**第 2 周（Day 38-44）：Agent 核心实现**
-- 定义 4-5 个 Tool，注册到 Spring AI Agent
-- 用 Claude Opus 4.8（推理最强）或 DeepSeek V4-Pro 做推理引擎
-- 实现 ReAct Loop（观察 → 思考 → 行动 → 观察）
-- 验收：能回答"风机转速异常怎么办？"这类问题，能自动调用 Tool 查数据
-
-**第 3 周（Day 45-51）：性能优化 + 多轮对话**
-- 集成 Memory 管理（缓存诊断历史）
-- 优化 Embedding 向量搜索（调整 chunk_size、overlap）
-- 并发测试：ab 工具或 JMH 性能测试
-- 实现对话上下文追踪
-
-**第 4 周（Day 52-60）：前端 + 部署 + 文档**
-- Vue 3 前端开发：聊天界面、设备面板、诊断报告展示
-- Docker 容器化（包括 ES、应用）
-- Docker Compose 编排，`docker-compose up` 启动全栈
-- 写好 README：架构图、使用说明、API 文档
-
-#### 验收标准
-
-- ✅ GitHub repo：完整代码 + commit 记录
-- ✅ 演示视频或截图：聊天诊断、生成报告全流程
-- ✅ 部署文档：能在 Docker 环境中一键启动
-- ✅ 性能报告：单次推理时间、并发能力数据
-- ✅ 代码质量：覆盖关键 Tool 的单测、集成测试
+不要一开始追求高并发、大规模、多租户。先把诊断链路跑通。
 
 ---
 
-## 第三阶段：进阶与扩展（第 61-90 天）
+## 6. 自学自查清单
 
-### 方向 A：多 Agent 编排 + 工业应用升级
+### Day 1-30 自查
 
-#### 目标
-- 多 Agent 协作（诊断 Agent + 优化 Agent + 预测 Agent）
-- MCP 服务器开发（自定义工具协议，支持第三方系统接入）
-- 知识图谱（Device Graph：设备 → 系统 → 故障链路）
+| 能力 | 自查问题 | 状态 |
+|------|----------|------|
+| API 调用 | 我能否独立调用 DeepSeek / Qwen 并处理异常？ | 未开始 |
+| ChatClient | 我能否用 Spring AI 写一个流式问答接口？ | 未开始 |
+| Embedding | 我是否理解 embedding 是什么、怎么生成、怎么存储？ | 未开始 |
+| ES 向量检索 | 我能否写出 `dense_vector` mapping 和 kNN 查询？ | 未开始 |
+| RAG | 我能否解释 chunk、召回、重排、上下文注入？ | 未开始 |
+| Tool Calling | 我能否定义一个查询设备数据的 Tool？ | 未开始 |
+| Python | 我能否写简单数据清洗脚本？ | 未开始 |
 
-#### 核心内容
+### Day 31-60 自查
 
-**1. 多 Agent 架构**
-```
-用户输入
-    ↓
-    ├→ 诊断 Agent（分析当前问题）
-    ├→ 预测 Agent（趋势预测）
-    └→ 优化 Agent（资源分配建议）
-    ↓
-结果融合与总结
-```
+| 能力 | 自查问题 | 状态 |
+|------|----------|------|
+| 多 Tool | Agent 是否能按问题选择不同 Tool？ | 未开始 |
+| 诊断链路 | 回答是否包含证据、结论、排查步骤？ | 未开始 |
+| 前后端联调 | Web 页面是否能完整展示诊断过程？ | 未开始 |
+| 部署 | Docker Compose 是否能一键启动？ | 未开始 |
+| 测试 | Tool 是否有单测或集成测试？ | 未开始 |
+| README | 面试官是否能按 README 跑起来？ | 未开始 |
 
-实现方案：
-- Spring AI 2.0 的 Advisor 模式（拦截推理过程）
-- LangChain4j 的 langchain4j-agentic 多 Agent 编排
-- Message Bus 协调多 Agent 通信
+### Day 61-90 自查
 
-**2. MCP 服务器开发**
-- 学习 [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course/) 和官方示例
-- 开发一个 MCP 服务器：暴露 `query_iotdb`、`check_device_status` 等工具
-- 支持 LLM 调用你的 MCP 服务器（对标 OpenAI 的 API 集成）
-
-**3. 知识图谱集成**
-- 用 Neo4j 或 TigerGraph 建设设备知识图
-- RAG 时同时检索知识图谱（混合策略）
-- 提升诊断的关联性
-
-#### 时间分配
-
-| 周 | 任务 | 交付物 |
-|----|------|--------|
-| 1（Day 61-67） | 多 Agent 设计与原型 | 3-agent 对话示例 |
-| 2（Day 68-74） | MCP 服务器开发 | 可独立运行的 MCP 服务 |
-| 3（Day 75-81） | 知识图谱集成与优化 | 完整的 RAG + Graph 联合检索 |
-| 4（Day 82-90） | 性能调优 + 论文阅读 | 性能对标报告、技术博文 |
-
-### 方向 B：模型微调与量化（业余深耕）
-
-#### 学习目标
-- 理解 LoRA / QLoRA 微调原理
-- 在你的设备数据上微调一个轻量级模型（Qwen1.5-7B）
-- 学习模型量化（8bit / 4bit）与推理优化
-
-#### 核心内容
-
-**1. 微调基础**
-- 资源：[Hugging Face NLP Course](https://huggingface.co/learn/nlp-course/) 的微调章节
-- 工具：Hugging Face transformers + Unsloth（快速微调框架）
-- 数据准备：把诊断对话历史变成 SFT 数据集（query → expert_response）
-
-**2. 在硬件上部署**
-- 量化模型到 4bit（用 bitsandbytes 库）
-- 在 Jetson Orin 或 Intel NUC 上推理（边缘 AI）
-- 对标云端 API 成本：本地推理成本 vs DeepSeek API 成本
-
-**3. 评估与迭代**
-- 用 ROUGE / BLEU / Custom Metrics 评估微调效果
-- 迭代数据集，逐轮提升准确率
-
-#### 时间安排
-- 业余时间（每周 3-5 小时）
-- 周期：第 3-6 个月（与前面两阶段并行）
+| 能力 | 自查问题 | 状态 |
+|------|----------|------|
+| MCP | 我是否能写出一个可运行的 MCP Server？ | 未开始 |
+| 多 Agent | 我是否能解释什么时候需要多 Agent，什么时候不需要？ | 未开始 |
+| 评测 | 我是否有固定测试集和指标？ | 未开始 |
+| 可观测 | 是否记录 token、耗时、Tool 调用、失败原因？ | 未开始 |
+| 安全 | Tool 是否限制权限和参数范围？ | 未开始 |
+| 成本 | 我是否知道每次诊断大概花多少钱？ | 未开始 |
 
 ---
 
-## 第四阶段：行业深化（第 91-180 天）
+## 7. 每周执行模板
 
-### 方向选择
+每周开始时写：
 
-#### A. 工业互联网 + AI 解决方案工程师
-**应用场景**
-- 工厂设备预测性维护（PdM）
-- 能源管理系统（EMS）智能调度
-- 楼宇自控（BMS）故障诊断
+```text
+本周目标：
+- 
 
-**项目建议**
-- 集成 Kafka（设备数据流）+ Flink（实时计算）+ AI Agent
-- 打造一个 SaaS 化 IoT AI 平台
-- 部署到云（AWS、阿里云、腾讯云）
+本周要看的课：
+- 
 
-**学习资源**
-- [Kafka + Flink 实战](https://nightlies.apache.org/flink/flink-docs-master/)
-- 工业数据标准：OPC UA、MQTT、Modbus
-- 预测性维护论文：Predictive Maintenance Using Machine Learning
+本周要写的代码：
+- 
 
-#### B. AI Agent 框架深化
-**深入研究**
-- ReAct、MRKL、Tool Use 论文
-- 对标产品：Anthropic Claude Agents、OpenAI GPT Assistants、LangChain 原生 Agent
-- 在你的框架基础上，做一个开源 Java AI Agent 框架
-
-**项目建议**
-- `java-ai-agent-framework` - 对标 LangChain 的 Java 版本
-- 支持多模型切换、Tool 自动发现、推理优化
-- 发论文、投稿 OSCC / QCon、参展开源峰会
-
-#### C. 智能硬件数据平台
-**深化方向**
-- 设备端 AI（TinyML）：在单片机/树莓派上跑 AI 模型
-- 端边云协同：设备端推理 + 云端对标 + 用户交互
-- 私有部署：支持离线运行，数据不出本地
-
-**项目建议**
-- 打造一个「分布式边缘 AI 平台」
-- 与智能家居、工业网关企业合作
-
----
-
-## 学习资源全景图（2026 年 6 月最新）
-
-### 核心文档（必读）
-- [Spring AI 2.0 官方文档](https://docs.spring.io/spring-ai/reference/) ⭐⭐⭐⭐⭐
-- [Spring AI Effective Agents](https://docs.spring.io/spring-ai/reference/2.0/api/effective-agents.html) ⭐⭐⭐⭐⭐
-- [LangChain4j 官方文档](https://docs.langchain4j.dev/) ⭐⭐⭐⭐
-- [Anthropic Tool Use & MCP](https://docs.anthropic.com/en/docs/tool-use) ⭐⭐⭐⭐⭐
-
-### 免费课程（推荐）
-| 课程 | 平台 | 难度 | 时长 |
-|-----|------|------|------|
-| Hugging Face MCP Course | HF | ⭐⭐⭐ | 3-4h |
-| Hugging Face Agents Course | HF | ⭐⭐⭐⭐ | 5-6h |
-| DeepLearning.AI - Build AI Agents | DL.AI | ⭐⭐⭐ | 4h |
-| The Illustrated Transformer | jaylammar | ⭐⭐⭐ | 自学 1-2h |
-
-### 论文与深度阅读
-| 论文 | 发表 | 关键词 | 重要性 |
-|-----|------|--------|--------|
-| ReAct: Synergizing Reasoning and Acting | ICLR 2023 | Agent、Reasoning | ⭐⭐⭐⭐⭐ |
-| Toolformer: Language Models Can Teach Themselves to Use Tools | Meta AI | Tool Use | ⭐⭐⭐⭐ |
-| Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | Meta AI | RAG | ⭐⭐⭐⭐⭐ |
-| MRKL Systems: A modular, neuro-symbolic architecture | langchain | Agent 架构 | ⭐⭐⭐⭐ |
-
-### GitHub 开源项目（对标与学习）
-| 项目 | 用途 | 星数 | 适用 |
-|-----|------|------|------|
-| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | Python AI Agent 框架标杆 | 90k+ | 学架构 |
-| [langchain-ai/langchain4j](https://github.com/langchain-ai/langchain4j) | Java 版本，你的主要参考 | 5k+ | 直接使用 |
-| [anthropics/anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python) | Claude API 官方 SDK | - | 学 Tool Use |
-| [spring-projects/spring-ai](https://github.com/spring-projects/spring-ai) | Spring 官方 AI 框架 | 3k+ | 主框架 |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent 状态机编程 | 7k+ | 多 Agent 设计 |
-
----
-
-## 时间规划总览
-
-```
-Day 1-30        第一阶段：基本功（API、RAG、框架）
-    ↓
-Day 31-60       第二阶段：强作品（IoT AI Agent 项目）
-    ↓
-Day 61-90       第三阶段：多 Agent + MCP + 深入
-    ↓
-Day 91-180      第四阶段：行业应用 / 框架开源 / 硬件协同
-    ↓
-持续学习        论文阅读、新模型评估、开源贡献
+本周交付物：
+- 
 ```
 
-### 里程碑检查点
+每周结束时复盘：
 
-| 时间 | 检查项 | 交付物 |
-|------|--------|--------|
-| Day 30 | 基础知识掌握 | 简单 RAG 问答系统 |
-| Day 60 | 完整项目 | IoT AI Agent + GitHub repo |
-| Day 90 | 进阶能力 | 多 Agent 系统 / MCP 服务 |
-| Day 180 | 行业深化 | 论文 / 开源项目 / 部署案例 |
+```text
+完成了什么：
+- 
 
----
+卡在哪里：
+- 
 
-## FAQ 与常见陷阱
+下周要调整什么：
+- 
 
-### Q1: 应该用 Spring AI 还是 LangChain4j？
-**A:** 优先 Spring AI 2.0（你已经是 Spring Boot 开发者）。如果需要极致灵活性或用 Quarkus，转 LangChain4j。两个都学也不浪费，架构思想通用。
-
-### Q2: 微调 vs API 调用，何时选择？
-**A:** 
-- **用 API**（前 90 天优先）：快速迭代、成本低、API 足够聪明
-- **微调**（Day 91+ 后，业余探索）：数据隐私、实时性要求高、想做边缘 AI
-
-### Q3: 如何快速积累 Agent 工程经验？
-**A:** 不要追求完美。先做一个能工作的 MVP（可以很简陋），然后反复迭代：
-1. 定义一个 Tool
-2. 让 LLM 自动调用它
-3. 观察结果，改进 Prompt 或 Tool 定义
-4. 循环往复
-
-### Q4: 如何在国内使用 Claude / OpenAI API？
-**A:** 
-- **Claude**：用 Anthropic 官方 API + 国内代理（如 together.ai）或 API 转发服务
-- **DeepSeek**：原生支持国内，无需翻墙，推荐首选
-- **通义千问**：完全国内，API 原生支持
-
-### Q5: 需要学 Python 吗？
-**A:** 不强制，但会加分：
-- 快速原型测试（Jupyter）
-- 数据处理（pandas）
-- 模型微调脚本
-- 目标：能读懂、改改脚本，不需要精通
+本周新增到项目里的功能：
+- 
+```
 
 ---
 
-## 成功案例与激励
+## 8. 评测体系
 
-### 你能达到的高度（6 个月内）
+### 为什么要做评测
 
-| 目标 | 具体表现 |
-|------|---------|
-| **简历项目** | 一个完整的 IoT AI Agent 系统，能演示给面试官 |
-| **技术深度** | 理解 Agent 推理、RAG 架构、多模型集成、性能优化全链条 |
-| **开源影响** | GitHub 项目 50+ star，或在技术社区分享 3-5 篇文章 |
-| **薪资增长** | 从 java 后端开发 → AI 应用开发 / Agent 工程师，薪资 +20-30% |
-| **职业方向** | 明确的行业定位（工业互联网 / 硬件数据平台 / 开源框架），具有竞争力 |
+RAG 和 Agent 最容易出现“演示看起来可以，真实场景不稳定”。评测能让你知道问题出在检索、工具调用、上下文、模型还是提示词。
+
+### 最小评测集
+
+准备 30-50 条问题：
+
+| 类型 | 数量 | 示例 |
+|------|------|------|
+| 文档问答 | 10 | “风机报警码 F03 是什么意思？” |
+| 数据查询 | 10 | “设备 A 昨晚温度是否异常？” |
+| 故障诊断 | 10 | “风机转速波动大可能是什么原因？” |
+| 多轮追问 | 5 | “那应该先检查哪一步？” |
+| 边界问题 | 5 | “查询不存在的设备编号” |
+
+### 指标
+
+| 指标 | 说明 |
+|------|------|
+| 文档召回率 | 是否检索到正确文档片段 |
+| Tool 调用成功率 | 是否调用了正确工具且参数正确 |
+| 答案准确率 | 结论是否符合人工标准答案 |
+| 幻觉率 | 是否编造不存在的数据、设备、文档 |
+| 平均响应时间 | 端到端耗时 |
+| 平均成本 | 每次请求 token 成本 |
 
 ---
 
-## 持续学习与反馈
+## 9. 模型训练与微调副线
 
-### 建议的自检频率
+这条线是业余深耕，不抢前 90 天主线。
 
-- **每周一次**：复盘学习进度，调整计划
-- **每月一次**：阅读一篇经典论文
-- **每季度一次**：更新市场信息（新模型、新框架）
-- **每半年一次**：输出一篇技术博文或开源项目
+### 目标
 
-### 反馈渠道
+不是复现 GPT / Claude 级别模型，而是理解：
 
-- GitHub Discussions / Issues：技术问题
-- 社区：深度学习（deeplearning.ai）、Hugging Face 论坛
-- 同行交流：尝试参与 LLM / Agent 相关的开源项目 PR
+- Tokenizer 怎么工作。
+- Transformer 为什么能建模上下文。
+- SFT / LoRA / DPO 在做什么。
+- 量化和推理加速如何影响部署成本。
+- 微调和 RAG 分别适合什么场景。
+
+### 推荐路线
+
+| 阶段 | 内容 | 交付物 |
+|------|------|--------|
+| B1 | 看 Karpathy nanoGPT、3Blue1Brown 神经网络 | 能解释 Transformer 主干 |
+| B2 | 跑通 nanoGPT 小数据训练 | 一个小 GPT 训练日志 |
+| B3 | 学 Hugging Face Transformers / Datasets | 能加载和推理开源模型 |
+| B4 | 用 IoT 问答数据做 LoRA / QLoRA | 一个领域微调模型 |
+| B5 | 用 llama.cpp / vLLM 做推理部署 | 本地推理 demo |
+
+### 微调前的判断
+
+优先 RAG：
+
+- 知识经常变化。
+- 需要引用文档证据。
+- 数据量不大。
+- 需要快速上线。
+
+考虑微调：
+
+- 回答风格固定。
+- 任务格式稳定。
+- 有足够高质量样本。
+- 需要降低长期 API 成本或私有化部署。
 
 ---
 
-**最后的话**
+## 10. 避坑清单
 
-这条路没有终点，AI 每个月都在进化。但你的优势很清晰：
-1. 扎实的工程基础（Java、Spring Boot、运维）
-2. 实战经验（IoT、Elasticsearch、硬件）
-3. 学习能力强（能一次性融合这么多知识）
+| 坑 | 正确做法 |
+|----|----------|
+| 多套课程从头刷 | 一门主课 + 官方文档 + 项目驱动 |
+| 一上来换新向量库 | 先用 ES 做出作品 |
+| 只会 Prompt | 必须会 RAG、Tool、权限、评测、部署 |
+| Agent 过度复杂 | MVP 先用单 Agent + 多 Tool |
+| 没有评测 | 从 Day 31 开始维护测试集 |
+| Tool 无权限限制 | 限制设备、租户、时间范围、危险操作 |
+| 模型版本写死 | 代码和文档都以官方当前 API 为准 |
+| 业余训练模型抢主线 | 训练模型只作为副线，每周固定少量时间 |
+| 用真实公司敏感数据 | 用脱敏数据、模拟数据或公开数据 |
 
-**6 个月后，你不仅会是个 AI 应用工程师，更是一个能理解、能构建、能优化 AI 系统的复合型工程师。**
+---
 
-祝你成功！🚀
+## 11. 简历与作品包装
+
+### 简历关键词
+
+```text
+Java / Spring Boot / Spring AI / LangChain4j / RAG / Tool Calling / MCP
+Elasticsearch / kNN / BM25 / Hybrid Search / IoTDB
+AI Agent / Multi-Agent / Docker / CI/CD / Observability
+IoT / 智能硬件 / 设备故障诊断 / 工业互联网
+```
+
+### 项目描述模板
+
+```text
+基于 Spring Boot、Spring AI、Elasticsearch 和 IoT 设备数据，设计并实现 IoT 设备智能运维 AI Agent。
+系统支持设备文档 RAG、实时数据查询、日志检索、趋势分析和诊断报告生成。
+通过 Tool Calling 将 LLM 接入 ES / IoTDB 查询能力，并构建设备故障评测集，对文档召回率、工具调用成功率、答案准确率和响应耗时进行评估。
+项目支持 Docker Compose 一键部署，并提供 Web 演示界面。
+```
+
+### 建议输出
+
+- GitHub 仓库：代码、README、架构图、启动说明。
+- 3 分钟演示视频：从问题输入到诊断报告输出。
+- 技术文章 1：《Java 后端如何用 Spring AI 做 RAG 知识库》
+- 技术文章 2：《基于 Elasticsearch 和大模型的 IoT 设备故障诊断 Agent》
+- 技术文章 3：《MCP Server 在 Java AI Agent 项目中的落地实践》
+
+---
+
+## 12. 当前最小行动清单
+
+如果今天就开始，先做这 7 件事：
+
+1. 建一个新仓库或分支：`iot-ai-ops-agent`。
+2. 用 Spring Boot 建一个 `/api/chat` 接口。
+3. 接入 DeepSeek / Qwen 任一 API。
+4. 准备 5 篇设备文档或模拟故障文档。
+5. 做文档切片和 embedding。
+6. 把向量写入 Elasticsearch。
+7. 实现第一个 Tool：按 `deviceId` 查询设备数据。
+
+完成这 7 件事，你就从“学习 AI”进入“构建 AI 系统”了。
